@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe | Prodigy InfoTech Task-03</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Decorative animated background blobs -->
+  <div class="bg-decoration">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- ===== Header ===== -->
+    <header class="app-header">
+      <h1 class="title">
+        <span class="title-tic">Tic</span><span class="title-dash">-</span><span class="title-tac">Tac</span><span class="title-dash">-</span><span class="title-toe">Toe</span>
+      </h1>
+      <p class="subtitle">Prodigy InfoTech &bull; Web Development Internship &bull; Task 03</p>
+    </header>
+
+    <!-- ===== Scoreboard ===== -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card player-x-card">
+        <span class="score-label">Player X</span>
+        <span class="score-value" id="scoreX">0</span>
+      </div>
+      <div class="score-card draw-card">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="scoreDraw">0</span>
+      </div>
+      <div class="score-card player-o-card">
+        <span class="score-label">Player O</span>
+        <span class="score-value" id="scoreO">0</span>
+      </div>
+    </section>
+
+    <!-- ===== Turn Indicator ===== -->
+    <section class="turn-indicator" id="turnIndicator" aria-live="polite">
+      <span class="turn-dot" id="turnDot"></span>
+      <span id="turnText">Player X's turn</span>
+    </section>
+
+    <!-- ===== Game Board ===== -->
+    <section class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+        <!-- 9 cells generated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===== Controls ===== -->
+    <section class="controls">
+      <button class="btn btn-primary" id="restartBtn">
+        <span class="btn-icon">↻</span> Restart Round
+      </button>
+      <button class="btn btn-secondary" id="newGameBtn">
+        <span class="btn-icon">⟳</span> New Game (Reset Scores)
+      </button>
+    </section>
+
+    <footer class="app-footer">
+      <p>Built with HTML, CSS &amp; Vanilla JavaScript</p>
+    </footer>
+  </main>
+
+  <!-- ===== Winner / Draw Modal ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon" id="modalIcon">🎉</div>
+      <h2 class="modal-title" id="modalTitle">Player X Wins!</h2>
+      <p class="modal-subtext" id="modalSubtext">Congratulations on the victory.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalPlayAgainBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
